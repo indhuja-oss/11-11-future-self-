@@ -1,6 +1,6 @@
 "use client";
 
-import { Starfield } from "./Starfield";
+import Starfield from "./Starfield";
 
 export function CinematicBackground() {
   return (
