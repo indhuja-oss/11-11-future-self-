@@ -61,7 +61,7 @@ export function IntroScene({ onContinue }: IntroSceneProps) {
               : { opacity: 0, y: 16 }
           }
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 sm:mt-16"
+          className="mt-14 sm:mt-10"
         >
           {showButton && (
             <motion.button

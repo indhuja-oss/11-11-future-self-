@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
+import SlideLayout from "./SlideLayout";
 import AuroraBackground from "./AuroraBackground";
 import Starfield from "./Starfield";
 
@@ -28,8 +29,7 @@ export default function FutureSelf({
   }, []);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
-
+    <main className="relative min-h-screen overflow-hidden bg-[#050507] text-white">
       <AuroraBackground />
       <Starfield />
 
@@ -43,7 +43,7 @@ export default function FutureSelf({
             repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute h-[700px] w-[700px] rounded-full border border-violet-500/10"
+          className="absolute h-[min(70vw,650px)] w-[min(70vw,650px)] rounded-full border border-violet-500/10"
         />
 
         <motion.div
@@ -53,16 +53,16 @@ export default function FutureSelf({
             repeat: Infinity,
             ease: "linear",
           }}
-          className="absolute h-[520px] w-[520px] rounded-full border border-white/5"
+          className="absolute h-[min(52vw,460px)] w-[min(52vw,460px)] rounded-full border border-white/5"
         />
 
-        <div className="absolute h-[320px] w-[320px] rounded-full bg-violet-500/10 blur-[120px]" />
+<div className="absolute h-[min(26vw,220px)] w-[min(26vw,220px)] rounded-full bg-violet-500/10 blur-[100px]" />
 
       </div>
 
-      <div className="relative z-20 flex min-h-screen items-center justify-center px-6">
+      <div className="relative z-20 flex min-h-full w-full items-center justify-center px-6">
 
-        <div className="max-w-2xl text-center">
+      <div className="mx-auto flex w-full max-w-[860px] flex-col items-center text-center">
 
           <motion.p
             initial={{ opacity: 0 }}
@@ -79,7 +79,7 @@ export default function FutureSelf({
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="mb-12 flex items-center justify-center gap-3 text-sm uppercase tracking-[0.25em] text-emerald-300"
+                className="mb-8 flex items-center justify-center gap-3 text-sm uppercase tracking-[0.25em] text-emerald-300"
               >
                 <motion.div
                   animate={{
@@ -106,17 +106,15 @@ export default function FutureSelf({
               animate={{ opacity: 1 }}
             >
 
-              <h1 className="text-6xl font-bold leading-none md:text-7xl">
-
-                <TypeAnimation
-                  sequence={[
-                    "I've been waiting for you.",
-                  ]}
-                  speed={40}
-                  cursor={false}
-                />
-
-              </h1>
+<h1 className="font-bold leading-[0.9] tracking-tight text-[clamp(1.8rem,3.5vw,3.6rem)]">
+  <TypeAnimation
+    sequence={[
+      "I've been waiting for you.",
+    ]}
+    speed={40}
+    cursor={false}
+  />
+</h1>
 
             </motion.div>
 
@@ -128,7 +126,7 @@ export default function FutureSelf({
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: .8 }}
-              className="mt-8 text-3xl text-white/90"
+              className="mt-4 text-[clamp(1.35rem,2.4vw,2rem)] text-white/90"
             >
               I remember being exactly where you are.
             </motion.h2>
@@ -140,7 +138,7 @@ export default function FutureSelf({
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="mt-6 text-xl text-white/70"
+              className="mt-3 text-base md:text-lg text-white/70"
             >
               This conversation shouldn't exist...
             </motion.p>
@@ -155,12 +153,13 @@ export default function FutureSelf({
               transition={{ duration: 1 }}
             >
 
-              <p className="mx-auto mt-12 max-w-lg text-lg leading-8 text-white/60">
-              Everything you're about to answer
-changes whether I exist.
-Don't answer who you are.
-Answer who you're becoming.
-              </p>
+<p className="mx-auto mt-8 max-w-[560px] text-center text-base leading-7 text-white/60">
+  <span className="block">Everything you're about to answer</span>
+  <span className="block">changes whether I exist.</span>
+  <span className="block">Don't answer who you are.</span>
+  <span className="block">Answer who you're becoming.</span>
+</p>
+
         
               <motion.button
                 whileHover={{
@@ -172,7 +171,7 @@ Answer who you're becoming.
                 onClick={onContinue}
                 className="
                   group
-                  mt-14
+                  mt-8
                   rounded-full
                   border
                   border-white/10
@@ -190,7 +189,7 @@ Answer who you're becoming.
                   hover:shadow-[0_0_60px_rgba(139,92,246,0.35)]
                 "
               >
-                Open The Archive →
+                Open The Archive
                 <span className="ml-3 transition-transform duration-300 group-hover:translate-x-1 inline-block">
                   →
                 </span>
@@ -204,6 +203,6 @@ Answer who you're becoming.
 
       </div>
 
-    </main>
+      </main>
   );
 }

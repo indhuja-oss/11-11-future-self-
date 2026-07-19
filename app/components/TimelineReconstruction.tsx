@@ -41,8 +41,6 @@ export default function TimelineReconstruction({
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#040406] text-white">
-      <AuroraBackground />
-      <Starfield />
 
       <div className="relative z-20 flex min-h-screen items-center justify-center px-6">
         <div className="w-full max-w-4xl">
@@ -56,7 +54,7 @@ export default function TimelineReconstruction({
 <motion.h1
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
-  className="mt-6 text-6xl font-extralight leading-tight"
+  className="mt-6 text-[clamp(2.5rem,6vw,6rem)] font-extralight leading-tight"
 >
   Reconstructing
   <br />

@@ -75,7 +75,7 @@ export function QuestionOne({ onSelect }: QuestionOneProps) {
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 28 }}
               onClick={() => onSelect(option)}
-              className="group relative w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] px-6 py-5 text-left backdrop-blur-2xl transition-shadow duration-500 sm:rounded-3xl sm:px-8 sm:py-6"
+              className="group relative w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] px-8 py-6 text-xl text-left backdrop-blur-2xl transition-shadow duration-500 sm:rounded-3xl sm:px-8 sm:py-6"
             >
               <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.06] via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:rounded-3xl" />
               <span

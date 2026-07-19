@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import SlideLayout from "./SlideLayout";
 
 interface Props {
   onAnalyze: (data: {
@@ -14,9 +15,53 @@ export default function IdentityScan({ onAnalyze }: Props) {
   const [linkedin, setLinkedin] = useState("");
   const [about, setAbout] = useState("");
 
-  return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050507] px-6 text-white">
+  const [errors, setErrors] = useState({
+    linkedin: "",
+    about: "",
+  });
 
+  const canAnalyze =
+    linkedin.trim() !== "" &&
+    about.trim() !== "";
+
+  const handleAnalyze = () => {
+    const newErrors = {
+      linkedin: "",
+      about: "",
+    };
+
+    let hasError = false;
+
+    const linkedinRegex =
+      /^https?:\/\/(www\.)?linkedin\.com\/in\/.+/i;
+
+    if (!linkedin.trim()) {
+      newErrors.linkedin = "LinkedIn profile is required.";
+      hasError = true;
+    } else if (!linkedinRegex.test(linkedin.trim())) {
+      newErrors.linkedin =
+        "Please enter a valid LinkedIn profile URL.";
+      hasError = true;
+    }
+
+    if (!about.trim()) {
+      newErrors.about =
+        "Please tell us something about yourself.";
+      hasError = true;
+    }
+
+    setErrors(newErrors);
+
+    if (hasError) return;
+
+    onAnalyze({
+      linkedin: linkedin.trim(),
+      about: about.trim(),
+    });
+  };
+
+  return (
+<SlideLayout className="bg-[#050507]">
       {/* Background */}
 
       <div className="absolute inset-0 overflow-hidden">
@@ -48,7 +93,7 @@ export default function IdentityScan({ onAnalyze }: Props) {
             duration: 8,
             repeat: Infinity,
           }}
-          className="absolute left-1/2 top-20 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[160px]"
+          className="absolute left-1/2 top-20 h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[160px]"
         />
 
         <motion.div
@@ -67,11 +112,11 @@ export default function IdentityScan({ onAnalyze }: Props) {
       {/* Scanner */}
 
       <motion.div
-        initial={{ opacity: 0, scale: .95 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: .8 }}
-        className="relative z-20 w-full max-w-3xl overflow-hidden rounded-[36px] border border-white/10 bg-white/5 p-10 backdrop-blur-2xl"
-      >
+        transition={{ duration: 0.8 }}
+        className="relative z-20 w-full max-w-[820px] overflow-hidden rounded-[40px] border border-white/10 bg-white/5 p-8 backdrop-blur-2xl"
+>
 
         <motion.div
           animate={{
@@ -89,16 +134,18 @@ export default function IdentityScan({ onAnalyze }: Props) {
           BIOMETRIC IDENTITY SCAN
         </p>
 
-        <h1 className="mt-6 text-center text-5xl font-extralight">
+        <h1 className="mt-4 text-center text-[clamp(2rem,3vw,2.8rem)] font-extralight tracking-tight">
           Initializing Future Archive
         </h1>
 
-        <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-8 text-white/60">
+        <p className="mx-auto mt-12 max-w-xl text-center text-lg leading-8 text-white/60">
           I can't predict your future until I understand
           who you are today.
         </p>
 
-        <div className="mt-14">
+        {/* LinkedIn */}
+
+        <div className="mt-10">
 
           <label className="mb-3 block text-xs uppercase tracking-[0.35em] text-white/50">
             LinkedIn Profile
@@ -106,26 +153,67 @@ export default function IdentityScan({ onAnalyze }: Props) {
 
           <input
             value={linkedin}
-            onChange={(e) => setLinkedin(e.target.value)}
+            onChange={(e) => {
+              setLinkedin(e.target.value);
+
+              if (errors.linkedin) {
+                setErrors((prev) => ({
+                  ...prev,
+                  linkedin: "",
+                }));
+              }
+            }}
             placeholder="https://linkedin.com/in/your-profile"
-            className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-5 outline-none transition focus:border-cyan-400"
+            className={`w-full rounded-2xl bg-white/5 px-8 text-l outline-none transition ${
+              errors.linkedin
+                ? "border border-red-500"
+                : "border border-white/10 focus:border-cyan-500"
+            }`}
           />
+
+          {errors.linkedin && (
+            <p className="mt-2 text-sm text-red-400">
+              {errors.linkedin}
+            </p>
+          )}
 
         </div>
 
-        <div className="mt-8">
+        {/* About */}
 
-          <label className="mb-3 block text-xs uppercase tracking-[0.35em] text-white/50">
+        <div className="8">
+
+          <label className="mb-4 block text-sm uppercase tracking-[0.40em] text-white/50">
+
             Tell Future You About Yourself
           </label>
 
           <textarea
-            rows={7}
+            rows={5}
             value={about}
-            onChange={(e) => setAbout(e.target.value)}
+            onChange={(e) => {
+              setAbout(e.target.value);
+
+              if (errors.about) {
+                setErrors((prev) => ({
+                  ...prev,
+                  about: "",
+                }));
+              }
+            }}
             placeholder="What motivates you? What are you building? What do you want from life?"
-            className="w-full resize-none rounded-2xl border border-white/10 bg-white/5 p-6 outline-none transition focus:border-violet-400"
+            className={`w-full resize-none rounded-2xl bg-white/5 p-6 outline-none transition ${
+              errors.about
+                ? "border border-red-500"
+                : "border border-white/10 focus:border-violet-400"
+            }`}
           />
+
+          {errors.about && (
+            <p className="mt-2 text-sm text-red-400">
+              {errors.about}
+            </p>
+          )}
 
         </div>
 
@@ -133,39 +221,45 @@ export default function IdentityScan({ onAnalyze }: Props) {
 
           <span>Archive Status</span>
 
-          <span className="text-cyan-300">
-            Ready To Analyze
+          <span
+            className={
+              canAnalyze
+                ? "text-cyan-300"
+                : "text-red-400"
+            }
+          >
+            {canAnalyze
+              ? "Ready To Analyze"
+              : "Waiting For Required Fields"}
           </span>
 
         </div>
 
         <motion.button
-          whileHover={{
-            scale: 1.03,
-          }}
-          whileTap={{
-            scale: .98,
-          }}
-          onClick={() =>
-            onAnalyze({
-              linkedin,
-              about,
-            })
-          }
-          className="relative mt-8 w-full overflow-hidden rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 py-5 text-lg font-medium shadow-[0_0_40px_rgba(168,85,247,.35)]"
+          whileHover={canAnalyze ? { scale: 1.03 } : {}}
+          whileTap={canAnalyze ? { scale: 0.98 } : {}}
+          disabled={!canAnalyze}
+          onClick={handleAnalyze}
+          className={`relative mt-5 w-full overflow-hidden rounded-full py-6 text-xl font-medium transition-all ${
+            canAnalyze
+              ? "bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 shadow-[0_0_40px_rgba(168,85,247,.35)]"
+              : "cursor-not-allowed bg-white/10 text-white/40"
+          }`}
         >
 
-          <motion.div
-            animate={{
-              x: ["-100%", "200%"],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute inset-y-0 w-24 bg-white/20 blur-xl"
-          />
+          {canAnalyze && (
+            <motion.div
+              animate={{
+                x: ["-100%", "200%"],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute inset-y-0 w-24 bg-white/20 blur-xl"
+            />
+          )}
 
           <span className="relative z-10">
             Begin Identity Scan →
@@ -175,6 +269,6 @@ export default function IdentityScan({ onAnalyze }: Props) {
 
       </motion.div>
 
-    </main>
+    </SlideLayout>
   );
 }

@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { questions } from "./questions";
 import AuroraBackground from "./AuroraBackground";
 import Starfield from "./Starfield";
-import { questions } from "./questions";
-
 import { Trait } from "./questions";
 
 type Profile = Record<Trait, number>;
@@ -59,7 +58,6 @@ export default function QuestionFlow({
   }, []);
 
   function choose(optionText: string) {
-
     const selected = question.options.find(
       (o) => o.text === optionText
     );
@@ -68,45 +66,29 @@ export default function QuestionFlow({
   
     setReflection(selected.reflection);
   
-    setProfile((prev) => {
+    const updatedProfile = { ...profile };
   
-      const updated = { ...prev };
-  
-      Object.entries(selected.scores).forEach(([trait, value]) => {
-        updated[trait as Trait] += value ?? 0;
-      });
-  
-      return updated;
+    Object.entries(selected.scores).forEach(([trait, value]) => {
+      updatedProfile[trait as Trait] += value ?? 0;
     });
+  
+    setProfile(updatedProfile);
   
     setStage("reflection");
   
     setTimeout(() => {
-  
       if (currentQuestion === questions.length - 1) {
-  
-        const finalProfile = { ...profile };
-  
-        Object.entries(selected.scores).forEach(([trait, value]) => {
-          finalProfile[trait as Trait] += value ?? 0;
-        });
-  
-        onFinish(finalProfile);
+        onFinish(updatedProfile);
         return;
       }
   
       setCurrentQuestion((q) => q + 1);
-  
       setStage("question");
-  
     }, 4500);
   }
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#040406] text-white">
-
-      <AuroraBackground />
-      <Starfield />
 
       {/* Ambient Glow */}
 

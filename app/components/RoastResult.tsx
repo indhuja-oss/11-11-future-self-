@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import SlideLayout from "./SlideLayout";
 import AuroraBackground from "./AuroraBackground";
 import Starfield from "./Starfield";
 
@@ -34,10 +35,8 @@ export default function RoastResult({
   }, [roast]);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#040406] text-white">
-      <AuroraBackground />
-      <Starfield />
-
+    <SlideLayout className="bg-[#040406]">
+  
       {/* Ambient Glow */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <motion.div
@@ -49,18 +48,19 @@ export default function RoastResult({
             duration: 8,
             repeat: Infinity,
           }}
-          className="h-[700px] w-[700px] rounded-full bg-violet-500/20 blur-[170px]"
+          className="h-[520px] w-[520px] rounded-full bg-violet-500/20 blur-[170px]"
         />
       </div>
 
-      <div className="relative z-20 flex min-h-screen items-center justify-center px-6">
+      <div className="relative z-20 w-full">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="w-full max-w-4xl rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl"
+          className="mx-auto w-full max-w-[900px] rounded-[32px] border border-white/10 bg-white/5 p-8 backdrop-blur-2xl"
         >
           {/* Avatar */}
+
           <div className="flex justify-center">
             <motion.div
               animate={{
@@ -75,30 +75,30 @@ export default function RoastResult({
                 repeat: Infinity,
                 duration: 2.5,
               }}
-              className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 text-3xl"
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 text-2xl"
             >
-              ✦
+              👤
             </motion.div>
           </div>
 
-          {/* Heading */}
-          <p className="mt-6 text-center text-xs uppercase tracking-[0.7em] text-cyan-300">
+          <p className="mt-5 text-center text-xs uppercase tracking-[0.7em] text-cyan-300">
             FUTURE ARCHIVE
           </p>
 
-          <h2 className="mt-5 text-center text-6xl font-extralight">
+          <h2 className="mt-4 text-center font-extralight text-[clamp(2rem,4vw,3.5rem)]">
             Future You
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-center text-lg leading-8 text-white/60">
+          <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-7 text-white/60">
             I've watched every decision you're about to make.
             <br />
             This is the version of you that survived them.
           </p>
 
           {/* Roast */}
-          <div className="mt-12 rounded-2xl border border-white/10 bg-black/20 p-8">
-            <p className="relative whitespace-pre-wrap text-2xl font-light leading-10 text-white/90">
+
+          <div className="mt-8 rounded-2xl border border-white/10 bg-black/20 p-6">
+            <p className="relative whitespace-pre-wrap text-xl font-light leading-9 text-white/90">
               {displayed}
 
               {!finished && (
@@ -115,17 +115,19 @@ export default function RoastResult({
             </p>
           </div>
 
-          {/* Continue Button */}
-          {finished && (
+          {/* Continue in Part 2 */}
+                    {/* Continue Button */}
+
+                    {finished && (
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mt-10 flex justify-center"
+              className="mt-8 flex justify-center"
             >
               <button
                 onClick={onContinue}
-                className="group relative overflow-hidden rounded-full border border-violet-400/30 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 px-10 py-5 text-lg shadow-[0_0_40px_rgba(168,85,247,.35)] transition-all duration-300 hover:scale-105"
+                className="group relative overflow-hidden rounded-full border border-violet-400/30 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-500 px-8 py-4 text-base shadow-[0_0_40px_rgba(168,85,247,.35)] transition-all duration-300 hover:scale-105"
               >
                 <motion.div
                   animate={{
@@ -147,6 +149,6 @@ export default function RoastResult({
           )}
         </motion.div>
       </div>
-    </main>
+    </SlideLayout>
   );
 }

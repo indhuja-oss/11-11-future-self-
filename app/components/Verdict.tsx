@@ -37,9 +37,6 @@ return (
 
     <main className="relative min-h-screen overflow-hidden bg-[#040406] text-white">
     
-    <AuroraBackground />
-    <Starfield />
-    
     {/* Background Glow */}
     
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -53,7 +50,7 @@ return (
     duration:10,
     repeat:Infinity
     }}
-    className="h-[700px] w-[700px] rounded-full bg-violet-500/20 blur-[180px]"
+    className="h-[min(70vw,650px)] w-[min(70vw,650px)] rounded-full bg-violet-500/20 blur-[180px]"
     />
     
     </div>
@@ -81,7 +78,7 @@ return (
     exit={{opacity:0}}
     >
     
-    <h1 className="text-6xl font-extralight leading-[1.2]">
+    <h1 className="text-[clamp(2.5rem,6vw,6rem)] font-extralight leading-[1.2]">
     
     Connection ending...
     
@@ -100,7 +97,7 @@ return (
     exit={{opacity:0}}
     >
     
-    <h1 className="text-6xl font-extralight leading-[1.2]">
+    <h1 className="text-[clamp(2.5rem,6vw,6rem)] font-extralight leading-[1.2]">
     
     Analyzing your answers...
     
@@ -141,7 +138,7 @@ return (
     exit={{opacity:0}}
     >
     
-    <h1 className="text-7xl font-extralight leading-[1.15]">
+    <h1 className="text-[clamp(3rem,7vw,7rem)] font-extralight leading-[1.15]">
     
     I've heard enough.
     
@@ -165,7 +162,7 @@ return (
   <h1
     className="
       whitespace-pre-line
-      text-6xl
+      text-[clamp(2.5rem,6vw,6rem)]
       font-extralight
       leading-[1.2]
       tracking-tight
@@ -198,7 +195,7 @@ the wrong future.`}
     transition={{ delay: 0.2 }}
     className="
       whitespace-pre-line
-      text-6xl
+      text-[clamp(2.5rem,6vw,6rem)]
       font-extralight
       leading-[1.2]
       tracking-tight
